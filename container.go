@@ -65,7 +65,7 @@ var agentEnvVars = map[Agent][]string{
 	AgentPool:     {"POOLSIDE_API_KEY", "POOLSIDE_API_URL"},
 	AgentQwen:     {"DASHSCOPE_API_KEY", "BAILIAN_CODING_PLAN_API_KEY", "BAILIAN_TOKEN_PLAN_API_KEY"},
 	AgentMimo:     {"XIAOMI_API_KEY"},
-	AgentCrush:    {"ANTHROPIC_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY", "KIMI_API_KEY", "OPENAI_API_KEY", "OPENCODE_API_KEY", "XIAOMI_API_KEY"},
+	AgentCrush:    {"OPENCODE_API_KEY"},
 }
 
 // envVarsForAgent returns the host environment variables forwarded into the

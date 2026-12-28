@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"net"
@@ -39,7 +40,7 @@ func TestHttpProxy(t *testing.T) {
 	// Dial the Unix socket and use it as a client to test HTTP requests through the proxy
 	client := &http.Client{
 		Transport: &http.Transport{
-			Dial: func(network, addr string) (net.Conn, error) {
+			DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
 				return net.Dial("unix", sockPath)
 			},
 		},
@@ -74,6 +75,7 @@ func TestHttpProxy(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to restart HTTP proxy: %v", err)
 	}
+	defer proxy.Close()
 
 	resp2, err := client.Do(req)
 	if err != nil {
@@ -186,7 +188,7 @@ func TestHttpProxyDoesNotFollowRedirects(t *testing.T) {
 
 	client := &http.Client{
 		Transport: &http.Transport{
-			Dial: func(network, addr string) (net.Conn, error) {
+			DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
 				return net.Dial("unix", filepath.Join(tmpDir, "http.sock"))
 			},
 		},
