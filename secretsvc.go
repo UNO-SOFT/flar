@@ -163,13 +163,13 @@ const (
 )
 
 type inMessage struct {
-	typ       byte
-	serial    uint32
 	path      string
 	iface     string
 	member    string
 	raw       []byte
 	bodyStart int
+	serial    uint32
+	typ       byte
 }
 
 func align8(n int) int { return (n + 7) &^ 7 }

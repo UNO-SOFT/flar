@@ -14,11 +14,11 @@ import (
 
 // PortProxy handles forwarding from a Unix socket to a local host TCP port.
 type PortProxy struct {
-	Port       int
-	SocketPath string
 	listener   net.Listener
-	wg         sync.WaitGroup
 	closeChan  chan struct{}
+	SocketPath string
+	wg         sync.WaitGroup
+	Port       int
 }
 
 // StartHostProxy starts a host TCP proxy listening on a Unix domain socket.
@@ -88,11 +88,11 @@ func (p *PortProxy) Close() {
 
 // HttpProxy handles HTTP/HTTPS proxying on the host from a Unix socket.
 type HttpProxy struct {
-	SocketPath string
 	listener   net.Listener
 	server     *http.Server
-	wg         sync.WaitGroup
+	SocketPath string
 	allowPorts []int
+	wg         sync.WaitGroup
 }
 
 // StartHttpProxy starts a host HTTP proxy listening on a Unix domain socket.

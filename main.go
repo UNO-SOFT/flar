@@ -11,9 +11,9 @@ import (
 // Config represents the settings read from a config file.
 type Config struct {
 	Agent          string `json:"agent"`
-	Ask            bool   `json:"ask"`
-	AllowPorts     []int  `json:"allow_ports"`
 	Network        string `json:"network"`
+	AllowPorts     []int  `json:"allow_ports"`
+	Ask            bool   `json:"ask"`
 	ContainerCache bool   `json:"container_cache"`
 }
 

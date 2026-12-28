@@ -99,20 +99,20 @@ type RunOpts struct {
 	ProjectDir string
 	TempConfig string
 	TempNetDir string
-	AllowPorts []int
 	Agent      Agent
 	Network    string // "isolated" or "host"
-	AskMode    bool
-	Verbose    bool
+	AllowPorts []int
 	ExtraArgs  []string
+	// RoBinds lists host directories mounted read-only inside the sandbox at
+	// the same path.
+	RoBinds []string
+	AskMode bool
+	Verbose bool
 	// ContainerCache persists images and layers built or pulled by podman
 	// inside the sandbox under flar's own cache dir (see containerCacheDir).
 	// When false, container storage lives on the sandbox's ephemeral tmpfs
 	// and is discarded on exit.
 	ContainerCache bool
-	// RoBinds lists host directories mounted read-only inside the sandbox at
-	// the same path.
-	RoBinds []string
 }
 
 // containerCacheDir returns the host directory where flar persists container
