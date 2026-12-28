@@ -41,3 +41,10 @@ func crushConfigDir(home string) string {
 	}
 	return filepath.Join(home, ".config", "crush")
 }
+
+func crushSkillDir(home string) string {
+	if configHome := os.Getenv("XDG_CONFIG_HOME"); filepath.IsAbs(configHome) {
+		return filepath.Join(configHome, "agents", "skills")
+	}
+	return filepath.Join(home, ".config", "agents", "skills")
+}

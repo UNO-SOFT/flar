@@ -905,11 +905,18 @@ func RunSandbox(opts RunOpts) (int, error) {
 				bwrapArgs = append(bwrapArgs, "--bind", crushCfgPath, cfgDir)
 			}
 
-			crushData := crushDataDir(hostHome)
-			bwrapArgs = append(bwrapArgs, "--dir", filepath.Dir(crushData))
-			lemmaDir := filepath.Join(hostHome, ".lemma")
-			if _, err := os.Stat(lemmaDir); err == nil {
-				bwrapArgs = append(bwrapArgs, "--bind", lemmaDir, lemmaDir)
+			crushDataPath := filepath.Join(opts.TempConfig, "crush-data")
+			if _, err := os.Stat(crushDataPath); err == nil {
+				dataDir := crushDataDir(hostHome)
+				bwrapArgs = append(bwrapArgs, "--dir", filepath.Dir(dataDir))
+				bwrapArgs = append(bwrapArgs, "--bind", crushDataPath, dataDir)
+			}
+
+			crushSkillsPath := filepath.Join(opts.TempConfig, "crush-skills")
+			if _, err := os.Stat(crushSkillsPath); err == nil {
+				skillsDir := crushSkillDir(hostHome)
+				bwrapArgs = append(bwrapArgs, "--dir", filepath.Dir(skillsDir))
+				bwrapArgs = append(bwrapArgs, "--bind", crushSkillsPath, skillsDir)
 			}
 		}
 

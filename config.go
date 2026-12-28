@@ -220,6 +220,14 @@ func PrepareConfigDir(agent Agent, absProjectDir string) (string, error) {
 				}
 			}
 
+			srcCrushSkills := crushSkillDir(home)
+			if _, err := os.Stat(srcCrushSkills); err == nil {
+				destCrushSkills := filepath.Join(tempDir, "crush-skills")
+				if err := CopyDirExcept(srcCrushSkills, destCrushSkills, nil); err != nil {
+					return err
+				}
+			}
+
 		}
 		return nil
 	}(); err != nil {
